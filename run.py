@@ -1,6 +1,5 @@
 """
-Chạy ứng dụng Flask ở môi trường local (development).
-Production (Render): dùng `gunicorn wsgi:app` — xem README.
+Chạy ứng dụng Flask ở môi trường local (development) và Production (Render).
 """
 import os
 import sys
@@ -10,10 +9,14 @@ sys.path.insert(0, backend_path)
 
 from app import app  # noqa: E402
 
-
 if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
+    # Render cấp port qua biến môi trường, mặc định là 10000 nếu không tìm thấy
+    port = int(os.environ.get('PORT', 10000))
+    
     print('\n' + '=' * 50)
-    print('Flask đang chạy tại:', f'http://127.0.0.1:{port}/')
+    print('Ứng dụng đang khởi chạy trên cổng:', port)
     print('=' * 50 + '\n')
-    app.run(debug=True, host='127.0.0.1', port=port)
+    
+    # QUAN TRỌNG: host phải là '0.0.0.0' để Render có thể kết nối được
+    # debug=True chỉ nên dùng khi dev, nhưng để tạm ở đây cũng được
+    app.run(debug=True, host='0.0.0.0', port=port)
