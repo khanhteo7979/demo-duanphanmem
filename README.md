@@ -81,11 +81,13 @@ Sau khi chạy, mở trình duyệt và truy cập:
 
 ## Deploy lên Render (từ GitHub)
 
-Ở production không dùng `python run.py`; dùng **Gunicorn** qua file `wsgi.py` ở thư mục gốc repo.
+Ở production không dùng `python run.py`; dùng **Gunicorn** với **`wsgi.py`** hoặc **`app.py`** (cả hai đều ở thư mục gốc repo). Lệnh kiểu `gunicorn app:app` chỉ hoạt động khi có [`app.py`](app.py) làm cầu nối tới `backend/app.py`.
 
 ### Chuẩn bị GitHub
 
-1. Push toàn bộ project (bao gồm `requirements.txt`, `runtime.txt`, `wsgi.py`, `render.yaml`) lên một repository.
+1. Push toàn bộ project (bao gồm `requirements.txt`, `runtime.txt`, `wsgi.py`, `app.py` ở thư mục gốc, `Procfile`, `render.yaml`) lên một repository.
+
+2. **Phiên bản Python:** trên Render vào **Environment** và đặt `PYTHON_VERSION` = `3.11.9` (hoặc ít nhất 3.11.x). Nếu bỏ qua, Render có thể chọn Python 3.14+; nên dùng phiên bản có `runtime.txt` để tránh lỗi tương thích.
 
 ### Cách A — Blueprint (nhanh)
 
@@ -102,7 +104,9 @@ Blueprint sẽ tạo Postgres + Web Service và nối sẵn biến `DATABASE_URL
 2. **New Web Service** → chọn repo, cấu hình:
    - **Root Directory:** để trống (đỉnh repo chứa `wsgi.py`).
    - **Build Command:** `pip install --upgrade pip && pip install -r requirements.txt`
-   - **Start Command:** `gunicorn --bind 0.0.0.0:$PORT --workers 1 wsgi:app`
+   - **Start Command** (chọn một trong hai, đều chạy được):
+     - Khuyến nghị: `gunicorn --bind 0.0.0.0:$PORT --workers 1 wsgi:app`
+     - Hoặc (mẫu Render thường gợi ý): `gunicorn --bind 0.0.0.0:$PORT --workers 1 app:app` — repo đã có `app.py` ở root nạp Flask từ `backend/app.py`, không còn lỗi `No module named 'app'`.
 
 3. Trong **Environment** của Web Service:
    - **DATABASE_URL**: dùng *Internal Database URL* của Postgres (Render thường gán sẵn nếu bạn nhấn *Link Database*).
