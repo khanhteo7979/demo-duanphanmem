@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Đăng ký hoạt động ngoại khóa UDCK{% endblock %}</title>
+    <link rel="icon" href="data:,">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        {% if session.student_id or session.admin_id %}
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-title">UDCK</div>
+                <div class="brand-subtitle">Hoạt động ngoại khóa</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                {% if session.admin_id %}
+                    <a class="sidebar-link" href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                    <a class="sidebar-link" href="{{ url_for('admin.users') }}">Quản lý người dùng</a>
+                    <a class="sidebar-link" href="{{ url_for('admin.activities') }}">Quản lý hoạt động</a>
+                {% else %}
+                    <a class="sidebar-link" href="{{ url_for('student.homepage') }}">Trang chủ</a>
+                    <a class="sidebar-link" href="{{ url_for('student.history') }}">Lịch sử đăng ký</a>
+                {% endif %}
+            </nav>
+
+            <div class="sidebar-footer">
+                {% if session.student_id %}
+                    <div class="sidebar-user">Xin chào, {{ session.student_name }}</div>
+                    <a class="btn btn-sm btn-light w-100" href="{{ url_for('student.logout') }}">Đăng xuất</a>
+                {% else %}
+                    <div class="sidebar-user">Admin</div>
+                    <a class="btn btn-sm btn-light w-100" href="{{ url_for('admin.logout') }}">Đăng xuất</a>
+                {% endif %}
+            </div>
+        </aside>
+        {% endif %}
+
+        <main class="main">
+            {% if session.student_id or session.admin_id %}
+            <div class="topbar">
+                <div class="topbar-left">
+                    {% if session.admin_id %}
+                        <div class="topbar-title">Khu vực Admin</div>
+                    {% else %}
+                        <div class="topbar-title">Khu vực Sinh viên</div>
+                    {% endif %}
+                </div>
+                <div class="topbar-right">
+                    {% if not session.admin_id %}
+                        <a class="btn btn-sm btn-primary" href="{{ url_for('student.homepage') }}">Danh sách hoạt động</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+                <div class="container">
+                    <a class="navbar-brand" href="/">UDCK - Hoạt động ngoại khóa</a>
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link" href="{{ url_for('student.login') }}">Đăng nhập SV</a>
+                        <a class="nav-link" href="{{ url_for('admin.login') }}">Đăng nhập Admin</a>
+                    </div>
+                </div>
+            </nav>
+            {% endif %}
+
+            <div class="content">
+                {% if not (session.student_id or session.admin_id) %}
+                <div class="container mt-4">
+                {% endif %}
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    {% block content %}{% endblock %}
+
+                {% if not (session.student_id or session.admin_id) %}
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng ký hoạt động - UDCK{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4>Đăng ký tham gia hoạt động</h4>
+            </div>
+            <div class="card-body">
+                <h5>{{ activity.name }}</h5>
+                <p><strong>Địa điểm:</strong> {{ activity.location }}</p>
+                <p><strong>Thời gian:</strong> {{ activity.start_date.strftime('%d/%m/%Y %H:%M') }} - {{ activity.end_date.strftime('%d/%m/%Y %H:%M') }}</p>
+                <hr>
+                <form method="POST">
+                    <p>Bạn có chắc chắn muốn đăng ký tham gia hoạt động này?</p>
+                    <button type="submit" class="btn btn-success">Xác nhận đăng ký</button>
+                    <a href="{{ url_for('student.activity_details', activity_id=activity.id) }}" class="btn btn-secondary">Hủy</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Quản lý hoạt động - UDCK{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Quản lý hoạt động ngoại khóa</h2>
+
+<div class="mb-3">
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">← Về Dashboard</a>
+    <a href="{{ url_for('admin.create_activity') }}" class="btn btn-primary">Tạo mới hoạt động</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Danh sách hoạt động</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên hoạt động</th>
+                    <th>Ngày diễn ra hoạt động</th>
+                    <th>Ngày bắt đầu</th>
+                    <th>Ngày kết thúc</th>
+                    <th>Địa điểm</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in activities %}
+                <tr>
+                    <td>{{ activity.id }}</td>
+                    <td>{{ activity.name }}</td>
+                    <td>{% if activity.activity_date %}{{ activity.activity_date.strftime('%d/%m/%Y %H:%M') }}{% else %}—{% endif %}</td>
+                    <td>{{ activity.start_date.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>{{ activity.end_date.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>{{ activity.location }}</td>
+                    <td>
+                        <a href="{{ url_for('admin.edit_activity', activity_id=activity.id) }}" class="btn btn-sm btn-warning">Sửa</a>
+                        <a href="{{ url_for('admin.view_participants', activity_id=activity.id) }}" class="btn btn-sm btn-info">Xem SV tham gia</a>
+                        <form method="POST" action="{{ url_for('admin.delete_activity', activity_id=activity.id) }}" style="display:inline;" onsubmit="return confirm('Bạn có chắc muốn xóa?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

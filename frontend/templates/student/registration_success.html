@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng ký thành công - UDCK{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="text-center">✓ Đăng ký thành công!</h4>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <h5>{{ activity.name }}</h5>
+                    <p>Bạn đã đăng ký tham gia hoạt động thành công!</p>
+                </div>
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('student.history') }}" class="btn btn-primary">Xem lịch sử đăng ký</a>
+                    <a href="{{ url_for('student.activity_details', activity_id=activity.id) }}" class="btn btn-secondary">Xem chi tiết hoạt động</a>
+                    <a href="{{ url_for('student.homepage') }}" class="btn btn-outline-secondary">Về trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

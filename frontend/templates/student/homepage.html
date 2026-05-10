@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Trang chủ - UDCK{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h3 class="mb-1">Cổng đăng ký hoạt động ngoại khóa</h3>
+                <div class="text-muted">
+                    Chọn hoạt động bạn muốn tham gia, xem chi tiết và đăng ký nhanh.
+                </div>
+            </div>
+            <div class="col-md-4 mt-3 mt-md-0 text-md-end">
+                {% if not session.student_id %}
+                    <a class="btn btn-primary" href="{{ url_for('student.login') }}">Đăng nhập để đăng ký</a>
+                {% else %}
+                    <a class="btn btn-outline-primary" href="{{ url_for('student.history') }}">Xem lịch sử</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-7">
+        <h5 class="mb-0">Danh sách hoạt động</h5>
+        <div class="text-muted">Tổng: {{ activities|length }} hoạt động</div>
+    </div>
+    <div class="col-md-5 mt-2 mt-md-0">
+        <input class="form-control" placeholder="Tìm nhanh theo tên hoạt động (demo giao diện)">
+    </div>
+</div>
+
+<div class="row g-3">
+    {% for activity in activities %}
+    <div class="col-lg-4 col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="mb-1">{{ activity.name }}</h5>
+                    <span class="badge text-bg-primary">UDCK</span>
+                </div>
+                <div class="text-muted mb-3" style="min-height: 48px;">
+                    {{ (activity.description or 'Chưa có mô tả')[:110] }}{% if activity.description and activity.description|length > 110 %}...{% endif %}
+                </div>
+
+                <div class="small">
+                    <div><strong>Địa điểm:</strong> {{ activity.location }}</div>
+                    <div><strong>Bắt đầu:</strong> {{ activity.start_date.strftime('%d/%m/%Y %H:%M') }}</div>
+                    <div><strong>Kết thúc:</strong> {{ activity.end_date.strftime('%d/%m/%Y %H:%M') }}</div>
+                </div>
+            </div>
+            <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
+                <a href="{{ url_for('student.activity_details', activity_id=activity.id) }}" class="btn btn-primary w-100">
+                    Xem chi tiết / Đăng ký
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not activities %}
+<div class="alert alert-info">
+    Hiện tại chưa có hoạt động nào.
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Lịch sử đăng ký - UDCK{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Lịch sử đăng ký của tôi</h2>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Danh sách đăng ký</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên hoạt động</th>
+                    <th>Địa điểm</th>
+                    <th>Ngày đăng ký</th>
+                    <th>Trạng thái</th>
+                    <th>Lý do hủy</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registration in registrations %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ registration.activity.name }}</td>
+                    <td>{{ registration.activity.location }}</td>
+                    <td>{{ registration.registered_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>
+                        {% if registration.status == 'registered' %}
+                            <span class="badge bg-success">Đã đăng ký</span>
+                        {% else %}
+                            <span class="badge bg-danger">Đã hủy</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ registration.cancel_reason or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if not registrations %}
+<div class="alert alert-info">
+    Bạn chưa có đăng ký nào.
+</div>
+{% endif %}
+
+<div class="mt-3">
+    <a href="{{ url_for('student.homepage') }}" class="btn btn-secondary">← Về trang chủ</a>
+</div>
+{% endblock %}

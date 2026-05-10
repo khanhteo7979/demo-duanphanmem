@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Danh sách sinh viên tham gia - UDCK{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Danh sách sinh viên tham gia</h2>
+
+<div class="mb-3">
+    <a href="{{ url_for('admin.activities') }}" class="btn btn-secondary">← Quay lại</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header bg-info text-white">
+        <h5>Thông tin hoạt động</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Tên hoạt động:</strong> {{ activity.name }}</p>
+        <p><strong>Địa điểm:</strong> {{ activity.location }}</p>
+        <p><strong>Số lượng đã đăng ký:</strong> {{ registrations|length }} / {{ activity.max_participants }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Danh sách sinh viên tham gia</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Họ tên</th>
+                    <th>Tên đăng nhập</th>
+                    <th>Lớp</th>
+                    <th>Ngày đăng ký</th>
+                    <th>Điểm danh sinh viên đã tham gia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registration in registrations %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ registration.user.full_name }}</td>
+                    <td>{{ registration.user.username }}</td>
+                    <td>{{ registration.user.student_class or '—' }}</td>
+                    <td>{{ registration.registered_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin.set_registration_attendance', activity_id=activity.id, registration_id=registration.id) }}" class="d-inline-flex align-items-center gap-2">
+                            <select name="attended" class="form-select form-select-sm" style="width: auto;" onchange="this.form.submit()">
+                                <option value="0" {% if not registration.attended %}selected{% endif %}>Chưa điểm danh</option>
+                                <option value="1" {% if registration.attended %}selected{% endif %}>Đã tham gia</option>
+                            </select>
+                            <noscript>
+                                <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                            </noscript>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

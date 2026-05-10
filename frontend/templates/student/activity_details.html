@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Chi tiết hoạt động - UDCK{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>{{ activity.name }}</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Mô tả:</strong></p>
+                <p>{{ activity.description }}</p>
+                <hr>
+                <p><strong>Địa điểm:</strong> {{ activity.location }}</p>
+                <p><strong>Ngày diễn ra:</strong>
+                    {% if activity.activity_date %}
+                        {{ activity.activity_date.strftime('%d/%m/%Y %H:%M') }}
+                    {% elif activity.start_date.date() == activity.end_date.date() %}
+                        {{ activity.start_date.strftime('%d/%m/%Y') }}
+                    {% else %}
+                        {{ activity.start_date.strftime('%d/%m/%Y') }} – {{ activity.end_date.strftime('%d/%m/%Y') }}
+                    {% endif %}
+                </p>
+                <p><strong>Ngày bắt đầu:</strong> {{ activity.start_date.strftime('%d/%m/%Y %H:%M') }}</p>
+                <p><strong>Ngày kết thúc:</strong> {{ activity.end_date.strftime('%d/%m/%Y %H:%M') }}</p>
+                <p><strong>Số lượng tối đa:</strong> {{ activity.max_participants }} người</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5>Thao tác</h5>
+            </div>
+            <div class="card-body">
+                {% if session.student_id %}
+                    {% if is_registered %}
+                        <p class="text-success">Bạn đã đăng ký hoạt động này!</p>
+                        <a href="{{ url_for('student.cancel_registration', activity_id=activity.id) }}" class="btn btn-danger">Hủy đăng ký</a>
+                    {% else %}
+                        <a href="{{ url_for('student.register', activity_id=activity.id) }}" class="btn btn-primary">Đăng ký tham gia</a>
+                    {% endif %}
+                {% else %}
+                    <p class="text-warning">Bạn cần đăng nhập để đăng ký hoạt động</p>
+                    <a href="{{ url_for('student.login', next=url_for('student.activity_details', activity_id=activity.id)) }}" class="btn btn-primary">Đăng nhập</a>
+                {% endif %}
+                <a href="{{ url_for('student.homepage') }}" class="btn btn-secondary mt-2">← Về trang chủ</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

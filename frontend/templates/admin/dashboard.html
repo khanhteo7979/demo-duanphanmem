@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin - UDCK{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Dashboard Admin</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Tổng số sinh viên</h5>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Tổng số hoạt động</h5>
+                <h2>{{ total_activities }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Tổng số đăng ký</h5>
+                <h2>{{ total_registrations }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>Quản lý người dùng</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('admin.users') }}" class="btn btn-primary">Quản lý người dùng</a>
+                <a href="{{ url_for('admin.create_student') }}" class="btn btn-success">Mở tài khoản sinh viên</a>
+                <a href="{{ url_for('admin.student_list') }}" class="btn btn-info">Danh sách sinh viên</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5>Quản lý hoạt động ngoại khóa</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('admin.activities') }}" class="btn btn-success">Quản lý hoạt động</a>
+                <a href="{{ url_for('admin.create_activity') }}" class="btn btn-primary">Tạo mới hoạt động</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
